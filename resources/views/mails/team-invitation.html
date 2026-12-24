@@ -1,0 +1,19 @@
+{{template "mail::layout" .}}
+
+{{define "content"}}
+<p>You have been invited to join the {{.Team.Name}} team!</p>
+
+{{if .RegisterURL}}
+<p>If you do not have an account, you may create one by clicking the button below. After creating an account, you may click the invitation acceptance button in this email to accept the team invitation:</p>
+
+{{template "mail::button" (dict "Label" "Create Account" "URL" .RegisterURL)}}
+
+<p>If you already have an account, you may accept this invitation by clicking the button below:</p>
+{{else}}
+<p>You may accept this invitation by clicking the button below:</p>
+{{end}}
+
+{{template "mail::button" (dict "Label" "Accept Invitation" "URL" .AcceptURL)}}
+
+<p>If you did not expect to receive an invitation to this team, you may discard this email.</p>
+{{end}}
